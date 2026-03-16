@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yevhen Rutytskyi — VP Sales CEE · Solidgate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & TOKENS ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070f;
+  --surface:rgba(255,255,255,0.05);
+  --border:rgba(255,255,255,0.08);
+  --border-h:rgba(79,110,247,0.35);
+  --a:#4f6ef7;
+  --a2:#818cf8;
+  --a3:#34d399;
+  --t:#f4f6ff;
+  --tm:rgba(244,246,255,0.48);
+  --td:rgba(244,246,255,0.24);
+  --r:22px;
+  --blur:blur(24px) saturate(180%);
+
+  /* ── spacing scale ── */
+  --gap-xs:8px;
+  --gap-sm:14px;
+  --gap-md:24px;
+  --gap-lg:40px;
+  --gap-xl:56px;
+  --sec:56px;   /* section vertical padding — was 80px, now tight */
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--t);
+  font-family:'DM Sans',-apple-system,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+
+/* ─── AMBIENT BG ──────────────────────────────────── */
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.15;animation:drift 18s ease-in-out infinite alternate}
+.orb:nth-child(1){width:700px;height:700px;background:#2a3fff;top:-220px;left:-180px}
+.orb:nth-child(2){width:500px;height:500px;background:#7c3aed;top:40%;right:-140px;animation-delay:-6s;animation-duration:22s}
+.orb:nth-child(3){width:380px;height:380px;background:#0ea5e9;bottom:-100px;left:30%;animation-delay:-12s;animation-duration:14s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,28px) scale(1.06)}}
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.03}
+
+/* ─── LAYOUT ──────────────────────────────────────── */
+.wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 24px}
+
+/* ─── NAV (Dynamic Island) ────────────────────────── */
+nav{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
+  background:rgba(10,10,20,0.75);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--border);border-radius:999px;
+  padding:9px 20px;
+  display:flex;align-items:center;gap:24px;
+  font-size:12.5px;font-weight:500;white-space:nowrap;
+  animation:navIn .8s cubic-bezier(.34,1.56,.64,1) both
+}
+@keyframes navIn{from{opacity:0;transform:translateX(-50%) translateY(-16px) scale(.92)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;letter-spacing:-.02em;color:var(--t)}
+.nav-brand em{color:var(--a2);font-style:normal}
+nav a{color:var(--tm);text-decoration:none;transition:color .18s}
+nav a:hover{color:var(--t)}
+.nav-cta{background:var(--a);color:#fff!important;padding:5px 16px;border-radius:999px;font-size:12px;font-weight:600;transition:opacity .18s,transform .18s}
+.nav-cta:hover{opacity:.85;transform:scale(1.04)}
+
+/* ─── HERO ────────────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:92vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+  padding:110px 24px 64px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--blur);
+  border-radius:999px;padding:6px 16px;
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);
+  margin-bottom:24px;
+  animation:up .55s .15s both
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--a3);border-radius:50%;animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(48px,9vw,90px);
+  font-weight:800;letter-spacing:-.04em;line-height:.95;
+  margin-bottom:10px;
+  animation:up .6s .28s both
+}
+.hero-name span{background:linear-gradient(145deg,#fff 20%,rgba(255,255,255,.35));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-role{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(17px,3vw,28px);
+  font-weight:700;letter-spacing:-.015em;
+  background:linear-gradient(90deg,var(--a2),var(--a));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+  animation:up .6s .38s both
+}
+.hero-co{font-size:14px;color:var(--td);letter-spacing:.03em;margin-bottom:24px;animation:up .6s .45s both}
+.hero-co a{color:var(--a2);text-decoration:none}.hero-co a:hover{color:var(--t)}
+.hero-desc{max-width:500px;font-size:16px;line-height:1.7;color:var(--tm);font-weight:300;margin-bottom:36px;animation:up .6s .53s both}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:up .6s .62s both}
+.btn{padding:13px 30px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;letter-spacing:-.01em;transition:transform .2s,box-shadow .2s}
+.btn-p{background:var(--a);color:#fff;box-shadow:0 0 36px rgba(79,110,247,.36)}
+.btn-p:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 44px rgba(79,110,247,.52)}
+.btn-g{background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--blur);color:var(--t)}
+.btn-g:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.scroll-hint{display:none}
+
+/* ─── TICKER STRIP ────────────────────────────────── */
+.strip{
+  overflow:hidden;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:11px 0;
+  margin-bottom:var(--gap-lg); /* 40px — down from 80px */
+}
+.strip-track{
+  display:flex;width:max-content;
+  animation:tickL 28s linear infinite;
+  font-size:11.5px;font-weight:500;color:var(--td);letter-spacing:.08em;text-transform:uppercase;
+}
+.strip-track span{white-space:nowrap;padding-right:40px}
+.strip-track b{color:var(--a);font-weight:400}
+@keyframes tickL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTION BASE ────────────────────────────────── */
+section{padding:var(--sec) 0}
+.slabel{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(28px,4.5vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin-bottom:10px}
+.ssub{font-size:15px;color:var(--tm);font-weight:300;margin-bottom:32px;max-width:500px;line-height:1.68}
+/* JS-progressive reveal — only hide when .js-anim is on <html> */
+html.js-anim .can-reveal{opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s}
+html.js-anim .can-reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ─── GLASS CARD ──────────────────────────────────── */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border-radius:var(--r);padding:28px;
+}
+html.js-anim .card{opacity:0;transform:translateY(22px);transition:opacity .45s,transform .45s,background .22s,box-shadow .22s,border-color .22s}
+html.js-anim .card.vis{opacity:1;transform:translateY(0)}
+.card:hover{background:rgba(255,255,255,.082);transform:translateY(-3px);box-shadow:0 18px 54px rgba(0,0,0,.28)}
+.cico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;background:rgba(255,255,255,.06)}
+.ctit{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:7px}
+.cbod{font-size:14px;line-height:1.7;color:var(--tm);font-weight:300}
+.chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 13px;font-size:11.5px;font-weight:500;color:var(--tm);transition:background .18s,color .18s;display:inline-block}
+.chip:hover{background:rgba(79,110,247,.2);color:var(--t);border-color:rgba(79,110,247,.4)}
+.chip-a{background:rgba(79,110,247,.14);color:#93c5fd;border-color:rgba(79,110,247,.28)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+/* stagger */
+.d1{transition-delay:.03s!important}.d2{transition-delay:.08s!important}.d3{transition-delay:.13s!important}
+.d4{transition-delay:.18s!important}.d5{transition-delay:.23s!important}.d6{transition-delay:.28s!important}
+
+/* ─── NETWORKING ──────────────────────────────────── */
+.net-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-sm)}
+.net-hero{grid-column:1/-1;background:linear-gradient(135deg,rgba(79,110,247,.12),rgba(129,140,248,.06));border-color:rgba(79,110,247,.2)}
+.net-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+/* ─── CLIENTS / MARQUEE ───────────────────────────── */
+.cstat{font-family:'Syne',sans-serif;font-size:60px;font-weight:800;letter-spacing:-.05em;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.cstat-sm{font-size:46px}
+.cstat-label{font-size:12.5px;color:var(--td);margin-top:4px}
+
+/*
+  MARQUEE — seamless infinite scroll.
+  Logic: track = [SET-A | SET-B], each set identical.
+  Card width = 160px, margin-right = 12px → slot = 172px.
+  12 cards per set → set-width = 12 × 172 = 2064px.
+  Animation: translateX(0) → translateX(-2064px) = exactly -50% of 4128px.
+  The browser sees SET-B arrive right when SET-A leaves → zero gap.
+*/
+.mq{position:relative;overflow:hidden;padding:3px 0}
+.mq::before,.mq::after{
+  content:'';position:absolute;top:0;bottom:0;width:120px;z-index:3;pointer-events:none
+}
+.mq::before{left:0;background:linear-gradient(to right,var(--bg) 20%,transparent)}
+.mq::after{right:0;background:linear-gradient(to left,var(--bg) 20%,transparent)}
+.mq-t{
+  display:flex;
+  /* NO gap on flex — spacing is margin-right on each .lc */
+  will-change:transform
+}
+.lc{
+  flex-shrink:0;
+  width:160px;height:68px;
+  margin-right:12px; /* slot = 172px */
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);
+  border:1px solid var(--border);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-radius:16px;
+  position:relative;overflow:hidden;
+  cursor:default;
+  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s
+}
+.lc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.04),transparent 55%);pointer-events:none}
+.lc:hover{background:rgba(255,255,255,.088);border-color:var(--border-h);transform:translateY(-3px) scale(1.04);box-shadow:0 10px 32px rgba(0,0,0,.3)}
+.lc svg{width:110px;height:32px;overflow:visible}
+.lc svg text{font-family:'Syne',sans-serif;font-weight:800;letter-spacing:-.03em;fill:rgba(244,246,255,.44);transition:fill .2s}
+.lc:hover svg text{fill:rgba(244,246,255,.9)}
+.lc-dim svg text{fill:rgba(244,246,255,.18)}
+.lc-dim{border-color:rgba(255,255,255,.05)}
+.lc-dim:hover svg text{fill:rgba(244,246,255,.72)}
+
+/* 20 cards × 172px = 3440px per set */
+.mq-fwd{animation:mqF 38s linear infinite}
+.mq-rev{animation:mqR 46s linear infinite}
+@keyframes mqF{0%{transform:translateX(0)}100%{transform:translateX(-3440px)}}
+@keyframes mqR{0%{transform:translateX(-3440px)}100%{transform:translateX(0)}}
+.mq:hover .mq-t{animation-play-state:paused}
+
+/* ─── CARE ────────────────────────────────────────── */
+.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-sm)}
+.care-tag{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--a3);margin-bottom:5px}
+
+/* ─── PAYMENTS ────────────────────────────────────── */
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-sm)}
+.pay-hero{grid-column:1/-1;background:linear-gradient(135deg,rgba(52,211,153,.09),rgba(79,110,247,.06));border-color:rgba(52,211,153,.16);position:relative;overflow:hidden}
+.pay-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;background:radial-gradient(circle,rgba(52,211,153,.12),transparent 70%);pointer-events:none}
+.pay-inner{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:12px;overflow:hidden;min-width:210px;align-self:center}
+.stat-b{text-align:center;padding:16px 12px;background:rgba(8,8,16,.8)}
+.stat-n{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,var(--a3),#6ee7b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:4px}
+.stat-l{font-size:11px;color:var(--td)}
+.pay-wide{grid-column:1/-1;background:linear-gradient(135deg,rgba(79,110,247,.08),rgba(129,140,248,.04));border-color:rgba(79,110,247,.18)}
+
+/* ─── RESOURCES ───────────────────────────────────── */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-sm)}
+.res-card{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--blur);border-radius:var(--r);padding:26px;text-decoration:none;color:inherit;}
+html.js-anim .res-card{opacity:0;transform:translateY(22px);transition:opacity .45s,transform .45s,background .22s,border-color .22s,box-shadow .22s}
+html.js-anim .res-card.vis{opacity:1;transform:translateY(0)}
+.res-card:hover{background:rgba(255,255,255,.082);transform:translateY(-3px);box-shadow:0 18px 54px rgba(0,0,0,.28);border-color:var(--border-h)}
+.res-arr{margin-left:auto;font-size:16px;color:var(--td);transition:transform .18s,color .18s}
+.res-card:hover .res-arr{transform:translate(3px,-3px);color:var(--a2)}
+.res-tag{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--a)}
+.res-tit{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.res-desc{font-size:13.5px;line-height:1.65;color:var(--tm);font-weight:300;flex:1}
+
+/* ─── EMAIL COPY PILL ─────────────────────────────── */
+.email-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:8px 20px;
+  cursor:pointer;
+  transition:background .22s,border-color .22s,transform .18s;
+  position:relative;overflow:hidden;
+  max-width:100%;
+}
+.email-pill:hover{background:rgba(255,255,255,.09);border-color:rgba(79,110,247,.35);transform:translateY(-1px)}
+.email-pill:active{transform:scale(.97)}
+.email-pill__icon{font-size:14px;flex-shrink:0;transition:opacity .25s,transform .25s}
+.email-pill__addr{font-size:13px;color:var(--tm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}
+.email-pill__hint{font-size:10px;color:var(--td);letter-spacing:.07em;text-transform:uppercase;flex-shrink:0;transition:opacity .25s}
+.email-pill__ok{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:rgba(52,211,153,.08);
+  border-radius:inherit;
+  opacity:0;transform:scale(.94);
+  transition:opacity .28s,transform .28s;
+  pointer-events:none;
+}
+.email-pill__ok-icon{font-size:14px;color:#34d399}
+.email-pill__ok-text{font-size:13px;color:#34d399;font-weight:500}
+/* copied state */
+.email-pill.copied{border-color:rgba(52,211,153,.35)!important}
+.email-pill.copied .email-pill__icon,
+.email-pill.copied .email-pill__addr,
+.email-pill.copied .email-pill__hint{opacity:0}
+.email-pill.copied .email-pill__ok{opacity:1;transform:scale(1)}
+/* responsive — shrink address on small screens */
+@media(max-width:479px){
+  .email-pill__addr{font-size:11.5px}
+  .email-pill{padding:7px 14px}
+}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+footer{position:relative;z-index:2;padding:44px 24px 32px;border-top:1px solid var(--border)}
+.foot-inner{max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.foot-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.04em;margin-bottom:3px}
+.foot-role{font-size:13px;color:var(--tm);margin-bottom:22px;font-weight:300}
+.foot-role a{color:var(--a2);text-decoration:none}.foot-role a:hover{color:var(--t)}
+.foot-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.foot-links a{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);backdrop-filter:var(--blur);border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:500;color:var(--tm);text-decoration:none;transition:background .18s,color .18s,border-color .18s}
+.foot-links a:hover{background:rgba(255,255,255,.08);color:var(--t);border-color:var(--border-h)}
+.foot-copy{font-size:11px;color:var(--td)}
+.divbar{width:40px;height:2px;background:linear-gradient(90deg,var(--a),var(--a2));border-radius:2px;margin:0 auto 32px}
+
+/* ─── UTILS ───────────────────────────────────────── */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+
+/* Named layout helpers — avoids unoverridable inline styles */
+.pillar-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.stats-row{display:grid;grid-template-columns:repeat(3,auto);align-items:start;gap:0 32px;margin-bottom:36px;width:fit-content}
+.stats-divider{display:none}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE  —  5 breakpoints
+   xs ≤479    sm ≤639    md ≤767    lg ≤1023    xl ≤1279    2xl ≥1280
+═══════════════════════════════════════════════════════════════════════ */
+
+/* Tablet landscape / small laptop (≤1279px) */
+@media(max-width:1279px){
+  .wrap{max-width:900px}
+}
+
+/* Tablet portrait — iPad, Surface (≤1023px) */
+@media(max-width:1023px){
+  .wrap{max-width:720px;padding:0 20px}
+  nav{gap:18px;padding:9px 18px}
+  .pay-inner{flex-direction:column;gap:18px}
+  .stat-grid{width:100%;min-width:unset;grid-template-columns:repeat(4,1fr)}
+}
+
+/* Large phone landscape / small tablet (≤767px) */
+@media(max-width:767px){
+  :root{--sec:44px}
+  .wrap{padding:0 18px}
+  nav a:not(.nav-cta):not(.nav-brand){display:none}
+  nav{gap:14px;padding:8px 16px}
+  .hero{padding:100px 18px 56px;min-height:88vh}
+  .net-grid,.care-grid,.pay-grid,.res-grid{grid-template-columns:1fr}
+  .net-hero,.pay-hero,.pay-wide{grid-column:unset!important}
+  .stats-row{gap:16px;justify-content:flex-start}
+  .stats-divider{display:none}
+  .cstat{font-size:48px}.cstat-sm{font-size:38px}
+  .stat-grid{width:100%;min-width:unset;grid-template-columns:1fr 1fr}
+  .pay-inner{flex-direction:column;gap:18px}
+  .pillar-grid{grid-template-columns:1fr}
+  .ssub{max-width:100%}
+  .stitle{font-size:clamp(24px,6.5vw,40px)}
+}
+
+/* Small phone — iPhone SE, Galaxy A (≤479px) */
+@media(max-width:479px){
+  :root{--sec:36px}
+  .wrap{padding:0 14px}
+  .hero{padding:88px 14px 44px;min-height:unset}
+  .hero-name{font-size:clamp(38px,11vw,60px)}
+  .hero-desc{font-size:14px}
+  .btn{padding:11px 22px;font-size:13.5px}
+  nav{padding:7px 12px;gap:10px}
+  .nav-brand{font-size:12px}
+  .card{padding:20px}
+  .ctit{font-size:16px}
+  .cbod{font-size:13px}
+  .cstat{font-size:38px}.cstat-sm{font-size:30px}
+  .stat-n{font-size:24px}
+  .chip{font-size:10px;padding:3px 10px}
+  footer{padding:30px 14px 22px}
+}
+
+/* Wide / ultra-wide desktop (≥1440px) */
+@media(min-width:1440px){
+  .wrap{max-width:1100px}
+  :root{--sec:64px}
+}
+</style>
+</head>
+<body>
+
+<div class="orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+
+<!-- ─── NAV ──────────────────────────────────── -->
+<nav>
+  <span class="nav-brand">YR <em>·</em></span>
+  <a href="#networking">Network</a>
+  <a href="#clients">Clients</a>
+  <a href="#care">Care</a>
+  <a href="#payments">Solidgate</a>
+  <a href="#contact" class="nav-cta">Let's Talk</a>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────── -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-badge"><span class="dot"></span>VP Sales · Central &amp; Eastern Europe</div>
+    <div class="hero-name"><span>Yevhen<br>Rutytskyi</span></div>
+    <div class="hero-role">Payments. Connections. Growth.</div>
+    <div class="hero-co">at <a href="https://solidgate.com" target="_blank" rel="noopener">Solidgate</a> — Full-Stack Payment Infrastructure</div>
+    <p class="hero-desc">I help ambitious companies across CEE unlock their full revenue potential — through world-class payment infrastructure, direct industry connections, and the kind of partnership that goes well beyond a sales call.</p>
+    <div class="ctas">
+      <a href="#payments" class="btn btn-p">Explore Solidgate</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>scroll</div>
+</div>
+
+<!-- ─── TICKER STRIP ──────────────────────────── -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Payment Orchestration <b>·</b> </span>
+    <span>Global Acquiring <b>·</b> </span>
+    <span>Anti-Fraud Engine <b>·</b> </span>
+    <span>Subscription Billing <b>·</b> </span>
+    <span>Chargeback Defense <b>·</b> </span>
+    <span>Meta · Google · Snap <b>·</b> </span>
+    <span>Mastercard · Visa <b>·</b> </span>
+    <span>150+ Countries <b>·</b> </span>
+    <span>PCI DSS 4.0 <b>·</b> </span>
+    <span>Tax Compliance <b>·</b> </span>
+    <!-- dupe for seamless -->
+    <span>Payment Orchestration <b>·</b> </span>
+    <span>Global Acquiring <b>·</b> </span>
+    <span>Anti-Fraud Engine <b>·</b> </span>
+    <span>Subscription Billing <b>·</b> </span>
+    <span>Chargeback Defense <b>·</b> </span>
+    <span>Meta · Google · Snap <b>·</b> </span>
+    <span>Mastercard · Visa <b>·</b> </span>
+    <span>150+ Countries <b>·</b> </span>
+    <span>PCI DSS 4.0 <b>·</b> </span>
+    <span>Tax Compliance <b>·</b> </span>
+  </div>
+</div>
+
+<!-- ─── 01 NETWORKING ─────────────────────────── -->
+<section id="networking">
+  <div class="wrap">
+    <div class="slabel can-reveal">01 — Superpower</div>
+    <div class="stitle can-reveal">A network that<br>opens doors.</div>
+    <div class="ssub can-reveal">Years of real relationships inside the world's most influential tech and fintech companies — and a genuine commitment to putting them to work for my clients.</div>
+    <div class="net-grid">
+      <div class="card net-hero can-reveal d1">
+        <div class="net-inner">
+          <div>
+            <div class="cico">🌐</div>
+            <div class="ctit">People Who Pick Up the Phone</div>
+            <div class="cbod" style="max-width:380px">Over the years I've built real relationships with people who make decisions at Meta, Snap, PayPal, Google, Visa, and Mastercard. I don't trade on these connections — but when a client hits a wall or needs a conversation that would normally take months to arrange, I help make it happen. That's what this kind of network is actually for.</div>
+          </div>
+          <div class="chips" style="align-self:flex-end">
+            <span class="chip chip-a">Meta</span>
+            <span class="chip chip-a">Google</span>
+            <span class="chip chip-a">Snap</span>
+            <span class="chip chip-a">PayPal</span>
+            <span class="chip chip-a">Mastercard</span>
+            <span class="chip chip-a">Visa</span>
+          </div>
+        </div>
+      </div>
+      <div class="card can-reveal d2">
+        <div class="cico">🎟️</div>
+        <div class="ctit">Events Worth Clearing Your Schedule For</div>
+        <div class="cbod">The best thing I can do with a network like this is bring it into the same room. I put together gatherings — small and focused — where founders, operators, and industry leaders can exchange real experience, work through real problems, and meet people they wouldn't find anywhere else. Everyone is busy. These are the events that make you glad you came.</div>
+      </div>
+      <div class="card can-reveal d3">
+        <div class="cico">🤝</div>
+        <div class="ctit">The Right Introduction at the Right Moment</div>
+        <div class="cbod">Sometimes the most valuable thing I can do for a client is make one introduction. The right partner, the right investor, the right decision-maker — at exactly the right time. I know who to connect you with, and I follow through until it actually goes somewhere.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 02 CLIENTS ────────────────────────────── -->
+<section id="clients">
+  <div class="wrap">
+    <div class="slabel can-reveal">02 — Track record</div>
+    <div class="stitle can-reveal">Trusted by 50+<br>builders &amp; category leaders.</div>
+    <div class="ssub can-reveal">From seed-stage startups to publicly scaled products — fintech, healthtech, edtech, mobility, consumer apps — throughout CEE and beyond.</div>
+    <div class="stats-row can-reveal">
+      <div><div class="cstat">50+</div><div class="cstat-label">client companies</div></div>
+      <div class="stats-divider"></div>
+      <div><div class="cstat cstat-sm">CEE</div><div class="cstat-label">focus region, global reach</div></div>
+      <div class="stats-divider"></div>
+      <div><div class="cstat cstat-sm">5+</div><div class="cstat-label">years of partnerships</div></div>
+    </div>
+  </div>
+
+  <!--
+    MARQUEE MATH:
+    Each .lc = width:160px + margin-right:12px = 172px slot
+    12 cards per set → set-width = 12 × 172 = 2064px
+    @keyframes mqF: translateX(0) → translateX(-2064px)  ← exactly one set width
+    Total track width = SET-A (2064) + SET-B (2064) = 4128px
+    When SET-A scrolls out, SET-B is in identical position → seamless loop
+  -->
+
+  <!-- ROW 1 — forward -->
+  <div class="mq">
+    <div class="mq-t mq-fwd">
+      <!-- SET A — 20 brands -->
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">BOLT</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">PREPLY</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1.2">CARVERTICAL</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1">INTERSPORT</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">BRAINSTACK</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">REFACE</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">LASTA</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">BOLD.ONE</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">ADTRACTIVE</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">NETZET</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">MATHEMA</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MEGOGO</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">SWEET.TV</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">TICKETS</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">ZEELY</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">POSTER</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">GREETMENY</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MAKEUP</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">BIBLECHAT</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">WHITE APPS</text></svg></div>
+      <!-- SET B — identical duplicate -->
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">BOLT</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">PREPLY</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1.2">CARVERTICAL</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1">INTERSPORT</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">BRAINSTACK</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">REFACE</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">LASTA</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">BOLD.ONE</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">ADTRACTIVE</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">NETZET</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">MATHEMA</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MEGOGO</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">SWEET.TV</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">TICKETS</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">ZEELY</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">POSTER</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">GREETMENY</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MAKEUP</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">BIBLECHAT</text></svg></div>
+      <div class="lc"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">WHITE APPS</text></svg></div>
+    </div>
+  </div>
+
+  <!-- ROW 2 — reverse + dimmed -->
+  <div class="mq" style="margin-top:10px">
+    <div class="mq-t mq-rev">
+      <!-- SET A — reversed -->
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">WHITE APPS</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">BIBLECHAT</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MAKEUP</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">GREETMENY</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">POSTER</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">ZEELY</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">TICKETS</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">SWEET.TV</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MEGOGO</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">MATHEMA</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">NETZET</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">ADTRACTIVE</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">BOLD.ONE</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">LASTA</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">REFACE</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">BRAINSTACK</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1">INTERSPORT</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1.2">CARVERTICAL</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">PREPLY</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">BOLT</text></svg></div>
+      <!-- SET B — identical duplicate -->
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">WHITE APPS</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">BIBLECHAT</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MAKEUP</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="12">GREETMENY</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">POSTER</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">ZEELY</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">TICKETS</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">SWEET.TV</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">MEGOGO</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="13">MATHEMA</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">NETZET</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">ADTRACTIVE</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="15">BOLD.ONE</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">LASTA</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="17">REFACE</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11.5">BRAINSTACK</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1">INTERSPORT</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="11" letter-spacing="1.2">CARVERTICAL</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="16">PREPLY</text></svg></div>
+      <div class="lc lc-dim"><svg viewBox="0 0 110 32"><text x="55" y="24" text-anchor="middle" font-size="20">BOLT</text></svg></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="can-reveal" style="font-size:12.5px;color:var(--td);text-align:center;margin-top:20px;font-style:italic">Key clients shown. 50+ companies in the full portfolio.</p>
+  </div>
+</section>
+
+<!-- ─── 03 GENUINE CARE ───────────────────────── -->
+<section id="care">
+  <div class="wrap">
+    <div class="slabel can-reveal">03 — Partnership model</div>
+    <div class="stitle can-reveal">Real support.<br>Beyond the contract.</div>
+    <div class="ssub can-reveal">I believe the best business relationships are built on genuine investment in each other — not just deliverables and quarterly reviews.</div>
+    <div class="care-grid">
+      <div class="card can-reveal d1">
+        <div class="care-tag">Work</div>
+        <div class="cico" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.18)">💼</div>
+        <div class="ctit">Always On Your Side</div>
+        <div class="cbod">Payment stack reviews, pitch decks, growth strategy — I show up for the hard questions, not just the kickoff call. I treat every situation individually, and I always make sure the deal makes sense for both sides. My clients know they can reach me anytime and that I'll be honest with them, even when it's uncomfortable.</div>
+      </div>
+      <div class="card can-reveal d2">
+        <div class="care-tag">Health</div>
+        <div class="cico" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.18)">🏋️</div>
+        <div class="ctit">Gym Buddies, Seriously</div>
+        <div class="cbod">Founders perform better when they train. I'll join you for a workout — nothing aligns two people's thinking faster than a hard session back-to-back.</div>
+      </div>
+      <div class="card can-reveal d3">
+        <div class="care-tag">Social</div>
+        <div class="cico" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.18)">🍸</div>
+        <div class="ctit">The Right Bar, The Right People</div>
+        <div class="cbod">Some of the best decisions are made over a well-chosen drink. I know the spots — and more importantly, who to bring to the table.</div>
+      </div>
+      <div class="card can-reveal d4">
+        <div class="care-tag">Life</div>
+        <div class="cico" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.18)">✈️</div>
+        <div class="ctit">Work Becomes Friendship</div>
+        <div class="cbod">When the relationship is real, you end up spending the year together — conferences, joint vacations, random weekend trips, events nobody planned. What makes it special: other clients are part of this too. Over time it becomes a genuine community where founders, operators, and partners all know each other. That network doesn't come from a CRM. It comes from showing up.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 04 SOLIDGATE PAYMENTS ─────────────────── -->
+<section id="payments">
+  <div class="wrap">
+    <div class="slabel can-reveal">04 — What I bring to the table</div>
+    <div class="stitle can-reveal">The best payment<br>experience. Full stop.</div>
+    <div class="ssub can-reveal">At <strong style="color:var(--t);font-weight:500">Solidgate</strong>, I represent one of the most complete payment platforms on the market — built for digital businesses serious about conversion, scale, and margins.</div>
+
+    <div class="pay-grid">
+
+      <!-- 1. ORCHESTRATION + ACQUIRING + PAYFAC -->
+      <div class="card pay-hero can-reveal d1">
+        <div class="pay-inner">
+          <div style="flex:1;min-width:0">
+            <div class="cico" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2)">⚡</div>
+            <div class="ctit">Orchestration + Acquiring + PayFac</div>
+            <div class="cbod">Three layers in one platform. <strong style="color:var(--t)">Orchestration</strong> routes across multiple PSPs in real time. <strong style="color:var(--t)">Direct Acquiring</strong> gives you $5B+ of annual processing volume across 150+ countries in 150 currencies. <strong style="color:var(--t)">PayFac</strong> connects you to Tier-1 banks worldwide — underwriting happens on our bank's side, meaning faster merchant onboarding, simplified compliance, and maximum flexibility. Available via JP Morgan, Wells Fargo, Adyen, WorldPay, Checkout.com, and PayPal for EU &amp; US markets.</div>
+            <div class="chips" style="margin-top:14px">
+              <span class="chip">JP Morgan</span><span class="chip">Wells Fargo</span><span class="chip">Adyen</span><span class="chip">WorldPay</span><span class="chip">Checkout.com</span><span class="chip">PayPal</span>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-b"><div class="stat-n">$5B+</div><div class="stat-l">Annual volume</div></div>
+            <div class="stat-b"><div class="stat-n">150+</div><div class="stat-l">Countries</div></div>
+            <div class="stat-b"><div class="stat-n">15%</div><div class="stat-l">Avg revenue lift</div></div>
+            <div class="stat-b"><div class="stat-n">3mo</div><div class="stat-l">ROI payback</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CHARGEBACK & FRAUD — powered by ChargebackHit -->
+      <div class="card can-reveal d2" style="border-color:rgba(244,114,182,.18);background:linear-gradient(135deg,rgba(244,114,182,.06),rgba(79,110,247,.04))">
+        <div class="cico" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.2)">🛡️</div>
+        <div class="ctit">Chargeback &amp; Fraud Defense</div>
+        <div class="cbod" style="margin-bottom:14px">Powered by <strong style="color:var(--t)">ChargebackHit</strong> — our standalone dispute platform, fully embedded inside Solidgate. If you use our orchestration or acquiring, all features are available natively. Or deploy it independently as a standalone layer on top of any PSP.</div>
+        <!-- Three pillars -->
+        <div class="pillar-grid">
+          <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center">
+            <div style="font-size:16px;margin-bottom:4px">🔔</div>
+            <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--t);margin-bottom:3px">Prevent</div>
+            <div style="font-size:11px;color:var(--td);line-height:1.4">Real-time alerts before chargebacks are filed</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center">
+            <div style="font-size:16px;margin-bottom:4px">⚖️</div>
+            <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--t);margin-bottom:3px">Resolve</div>
+            <div style="font-size:11px;color:var(--td);line-height:1.4">Automated dispute representment &amp; evidence</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center">
+            <div style="font-size:16px;margin-bottom:4px">💰</div>
+            <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--t);margin-bottom:3px">Recover</div>
+            <div style="font-size:11px;color:var(--td);line-height:1.4">Win back lost revenue from friendly fraud</div>
+          </div>
+        </div>
+        <!-- Alert network chips -->
+        <div class="chips" style="margin-bottom:16px">
+          <span class="chip">Ethoca</span><span class="chip">CDRN</span><span class="chip">RDR</span><span class="chip">Order Insight</span><span class="chip">CE 3.0</span><span class="chip">PayPal Alerts</span>
+        </div>
+        <a href="https://chargebackhit.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--a2);text-decoration:none;transition:color .18s" onmouseover="this.style.color='var(--t)'" onmouseout="this.style.color='var(--a2)'">
+          Learn more about ChargebackHit ↗
+        </a>
+      </div>
+
+      <!-- 3. SUBSCRIPTION ENGINE -->
+      <div class="card can-reveal d3">
+        <div class="cico" style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2)">🔄</div>
+        <div class="ctit">Subscription Management Center</div>
+        <div class="cbod">The most advanced subscription engine in the industry — built and refined over <strong style="color:var(--t)">10 years</strong> serving our own product ecosystem. More functional than any standalone billing tool on the market today. Everything a subscription business needs: smart retry &amp; dunning logic, trial flows with zero-value authorizations, pause/resume, bulk coupon codes, mid-cycle upgrades/downgrades, revenue recognition, and granular subscriber analytics — all in one Subscription Management Center.</div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip">Smart Retry</span><span class="chip">Dunning</span><span class="chip">Trial Flows</span><span class="chip">Coupons</span><span class="chip">Pause / Resume</span><span class="chip">Revenue Rec.</span>
+        </div>
+      </div>
+
+      <!-- 4. TAX -->
+      <div class="card can-reveal d2">
+        <div class="cico" style="background:rgba(79,110,247,.1);border:1px solid rgba(79,110,247,.2)">🧾</div>
+        <div class="ctit">Tax Compliance Platform</div>
+        <div class="cbod">Automated VAT and sales tax across 13,000+ jurisdictions — synced with Stripe, Adyen, Worldpay, and 100+ other processors. Go global without your finance team drowning in reconciliation.</div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip">VAT / GST</span><span class="chip">US Sales Tax</span><span class="chip">13,000+ jurisdictions</span>
+        </div>
+      </div>
+
+      <!-- 5. CHECKOUT -->
+      <div class="card can-reveal d3">
+        <div class="cico" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2)">🎨</div>
+        <div class="ctit">Checkout, Your Way</div>
+        <div class="cbod">Total flexibility in how you collect payments. Choose <strong style="color:var(--t)">Payment Form</strong> — fully branded, embedded, no redirect. Or <strong style="color:var(--t)">Payment Page</strong> — hosted, live in minutes. Or <strong style="color:var(--t)">Payment Link</strong> — codeless, shareable, reusable. Or full <strong style="color:var(--t)">Host-to-Host</strong> API for 100% custom UX. Every form can be pre-filled with the right local payment methods and APMs for your users' region — cards, wallets, BLIK, Open Banking, and more.</div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip">Payment Form</span><span class="chip">Payment Page</span><span class="chip">Payment Link</span><span class="chip">H2H API</span><span class="chip">Local APMs</span>
+        </div>
+      </div>
+
+      <!-- 6. SECURITY WIDE CARD -->
+      <div class="card pay-wide can-reveal d4" style="grid-column:1/-1">
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <div class="cico" style="background:rgba(79,110,247,.12);border:1px solid rgba(79,110,247,.22);flex-shrink:0">🔒</div>
+          <div style="flex:1;min-width:200px">
+            <div class="ctit" style="font-size:17px;margin-bottom:5px">Enterprise-Grade Security &amp; Uptime</div>
+            <div class="cbod">PCI DSS 4.0 certified. Tokenization, encryption, and active-active global architecture with automatic failover — guaranteed availability even during peak traffic and high load.</div>
+          </div>
+          <div class="chips" style="flex-shrink:0">
+            <span class="chip chip-a">PCI DSS 4.0</span>
+            <span class="chip chip-a">Tokenization</span>
+            <span class="chip chip-a">3DS 2.0</span>
+            <span class="chip chip-a">Active-Active</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 RESOURCES ──────────────────────────── -->
+<section id="resources">
+  <div class="wrap">
+    <div class="slabel can-reveal">05 — Go deeper</div>
+    <div class="stitle can-reveal">Learn. Integrate.<br>Scale faster.</div>
+    <div class="ssub can-reveal">Everything you need — from payment strategy thought leadership to production-ready API docs.</div>
+    <div class="res-grid">
+      <a href="https://solidgate.com/blog/" target="_blank" rel="noopener" class="res-card can-reveal d1">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="cico" style="margin-bottom:0;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2)">📝</div>
+          <div class="res-arr">↗</div>
+        </div>
+        <div class="res-tag">Solidgate Blog</div>
+        <div class="res-tit">Payment Strategy &amp; Insights</div>
+        <div class="res-desc">Deep dives on orchestration, conversion optimization, fraud prevention, subscription growth, and CEE market trends — written by practitioners, not marketers.</div>
+        <span class="chip" style="align-self:flex-start;margin-top:4px">solidgate.com/blog</span>
+      </a>
+      <a href="https://docs.solidgate.com" target="_blank" rel="noopener" class="res-card can-reveal d2">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="cico" style="margin-bottom:0;background:rgba(79,110,247,.1);border:1px solid rgba(79,110,247,.2)">⚙️</div>
+          <div class="res-arr">↗</div>
+        </div>
+        <div class="res-tag">Documentation</div>
+        <div class="res-tit">API, SDK &amp; Integration Guides</div>
+        <div class="res-desc">Full technical docs — REST API reference, SDK libraries, Postman collections, and step-by-step guides for every integration style: Form, Page, Link, and H2H.</div>
+        <span class="chip" style="align-self:flex-start;margin-top:4px">docs.solidgate.com</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 06 CONTACT ────────────────────────────── -->
+<section id="contact" class="contact-section">
+  <div class="wrap" style="text-align:center">
+    <div class="slabel can-reveal" style="text-align:center">06 — Let's connect</div>
+    <div class="stitle can-reveal" style="font-size:clamp(30px,5.5vw,60px)">Ready to upgrade<br>your payments?</div>
+    <p class="ssub can-reveal" style="margin-left:auto;margin-right:auto">Whether you're exploring Solidgate, optimizing your payment stack, or just want to grab a coffee and talk CEE market — drop me a line. I'm fast.</p>
+    <div class="can-reveal d2" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+      <a href="https://wa.me/380500111679" target="_blank" rel="noopener" class="btn btn-p" style="font-size:14.5px;padding:13px 32px">💬 &nbsp;Send a Message</a>
+      <a href="https://t.me/evg_rut" target="_blank" rel="noopener" class="btn btn-g" style="font-size:14.5px;padding:13px 32px">✈️ &nbsp;Telegram</a>
+      <a href="https://www.linkedin.com/in/evgrut" target="_blank" rel="noopener" class="btn btn-g" style="font-size:14.5px;padding:13px 32px">🔗 &nbsp;LinkedIn</a>
+    </div>
+    <div class="can-reveal d3" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <a href="tel:+48660914137" style="color:var(--td);font-size:13.5px;text-decoration:none;transition:color .18s" onmouseover="this.style.color='var(--t)'" onmouseout="this.style.color='var(--td)'">📞 +48 660 914 137</a>
+      <div class="email-pill" id="email-pill" role="button" aria-label="Copy email address">
+        <span class="email-pill__icon">✉️</span>
+        <span class="email-pill__addr">yevhen.rutytskyi@solidgate.com</span>
+        <span class="email-pill__hint">copy</span>
+        <div class="email-pill__ok">
+          <span class="email-pill__ok-icon">✓</span>
+          <span class="email-pill__ok-text">Copied!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────── -->
+<footer>
+  <div class="foot-inner">
+    <div class="divbar"></div>
+    <div class="foot-name">Yevhen Rutytskyi</div>
+    <div class="foot-role">VP Sales, CEE · <a href="https://solidgate.com" target="_blank" rel="noopener">Solidgate</a></div>
+    <div class="foot-links">
+      <a href="mailto:yevhen.rutytskyi@solidgate.com">✉️ Email</a>
+      <a href="tel:+48660914137">📞 +48 660 914 137</a>
+      <a href="https://t.me/evg_rut" target="_blank" rel="noopener">💬 Telegram</a>
+      <a href="https://wa.me/380500111679" target="_blank" rel="noopener">📱 WhatsApp</a>
+      <a href="https://www.linkedin.com/in/evgrut" target="_blank" rel="noopener">🔗 LinkedIn</a>
+      <a href="https://solidgate.com/blog/" target="_blank" rel="noopener">📝 Blog</a>
+      <a href="https://docs.solidgate.com" target="_blank" rel="noopener">⚙️ Docs</a>
+    </div>
+    <div class="foot-copy">© 2025 Yevhen Rutytskyi · Solidgate. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  AGENT 1 — Reveal System (progressive enhancement)
+//  Strategy: elements are VISIBLE by default (CSS).
+//  JS adds html.js-anim → hides them → observer reveals.
+//  If observer fails: 600ms hard timeout reveals everything.
+// ═══════════════════════════════════════════════════════════
+(function() {
+  // Step 1: enable animated initial state
+  document.documentElement.classList.add('js-anim');
+
+  // Step 2: observe all animatable elements
+  var SELECTOR = '.can-reveal, .card, .res-card, .slabel, .stitle, .ssub';
+  var delay = { d1: 30, d2: 80, d3: 130, d4: 180, d5: 230, d6: 280 };
+
+  function revealEl(el) {
+    // apply stagger delay from class
+    var d = 0;
+    for (var k in delay) {
+      if (el.classList.contains(k)) { d = delay[k]; break; }
+    }
+    setTimeout(function() { el.classList.add('vis'); }, d);
+  }
+
+  function revealAll() {
+    document.querySelectorAll(SELECTOR).forEach(function(el) {
+      el.classList.add('vis');
+    });
+  }
+
+  // Hard fallback: reveal everything after 600ms no matter what
+  var fallback = setTimeout(revealAll, 600);
+
+  if (!('IntersectionObserver' in window)) {
+    clearTimeout(fallback);
+    revealAll();
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        revealEl(e.target);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
+
+  document.querySelectorAll(SELECTOR).forEach(function(el) { io.observe(el); });
+
+  // Cancel fallback once first observation fires
+  var firstFire = false;
+  var origCb = io.takeRecords;
+  setTimeout(function() {
+    if (!firstFire) { clearTimeout(fallback); revealAll(); }
+  }, 600);
+})();
+
+// ═══════════════════════════════════════════════════════════
+//  AGENT 2 — Hero entrance animation (CSS-independent)
+// ═══════════════════════════════════════════════════════════
+(function() {
+  var heroEls = document.querySelectorAll('.hero-badge,.hero-name,.hero-role,.hero-co,.hero-desc,.ctas,.scroll-hint');
+  heroEls.forEach(function(el, i) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity .55s, transform .55s';
+    setTimeout(function() {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 150 + i * 90);
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════
+//  AGENT 3 — Mouse parallax on orbs
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('mousemove', function(e) {
+  var cx = (e.clientX / window.innerWidth - 0.5) * 20;
+  var cy = (e.clientY / window.innerHeight - 0.5) * 20;
+  document.querySelectorAll('.orb').forEach(function(o, i) {
+    var f = (i + 1) * 0.35;
+    o.style.transform = 'translate(' + (cx * f) + 'px, ' + (cy * f) + 'px)';
+  });
+});
+
+// ═══════════════════════════════════════════════════════════
+//  AGENT 4 — Nav active state
+// ═══════════════════════════════════════════════════════════
+(function() {
+  var navLinks = document.querySelectorAll('nav a[href^="#"]');
+  document.querySelectorAll('section[id]').forEach(function(s) {
+    new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          navLinks.forEach(function(a) {
+            a.style.color = a.getAttribute('href') === '#' + e.target.id
+              ? 'rgba(244,246,255,1)' : '';
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -35% 0px' }).observe(s);
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════
+//  AGENT 5 — Smooth scroll
+// ═══════════════════════════════════════════════════════════
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ═══════════════════════════════════════════════════════════
+//  AGENT 6 — Email copy pill (CSS class toggle, no innerHTML)
+// ═══════════════════════════════════════════════════════════
+(function() {
+  var pill = document.getElementById('email-pill');
+  if (!pill) return;
+  var timer = null;
+
+  function showCopied() {
+    pill.classList.add('copied');
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function() {
+      pill.classList.remove('copied');
+      timer = null;
+    }, 2200);
+  }
+
+  pill.addEventListener('click', function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('yevhen.rutytskyi@solidgate.com')
+        .then(showCopied).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = 'yevhen.rutytskyi@solidgate.com';
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    showCopied();
+  }
+})();
+</script>
+</body>
+</html>
